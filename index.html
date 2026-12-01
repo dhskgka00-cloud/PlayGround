@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10121e" />
+  <title>Echo Beat — rhythm memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Echo Beat home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ECHO<span class="brand-light">BEAT</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="sound-status"><span class="sound-dot"></span><span id="soundLabel">SOUND ON</span></span>
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Mute sound" title="Toggle sound">
+          <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Echo Beat rhythm game">
+      <aside class="side-column">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE RHYTHM GAME</div>
+        <h1>Listen.<br><span>Feel it.</span><br>Echo it.</h1>
+        <p class="intro">A little rhythm, a little memory. Watch the pattern, then tap it back.</p>
+        <div class="howto-card">
+          <div class="howto-heading"><span class="step-number">01</span><span>HOW TO PLAY</span></div>
+          <div class="howto-row"><span class="howto-icon listen-icon">◖</span><p><strong>Listen</strong><br>Watch the glowing beats.</p></div>
+          <div class="howto-row"><span class="howto-icon echo-icon">↗</span><p><strong>Echo</strong><br>Tap the pad or press space.</p></div>
+          <div class="howto-row"><span class="howto-icon perfect-icon">✳</span><p><strong>Get in the pocket</strong><br>Stay on beat to build a streak.</p></div>
+        </div>
+        <div class="best-score"><span class="best-icon">✦</span><span>PERSONAL BEST</span><strong id="bestScore">0000</strong></div>
+      </aside>
+
+      <section class="play-panel" aria-label="Game board">
+        <div class="panel-topline">
+          <div class="round-label"><span class="round-pip"></span><span id="roundLabel">READY WHEN YOU ARE</span></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">SCORE</span><strong id="scoreValue">0000</strong></div>
+            <span class="stat-divider"></span>
+            <div class="stat"><span class="stat-label">STREAK</span><strong><span id="streakValue">0</span><small>×</small></strong></div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-glow"></div>
+          <div class="stage-meta"><span id="phaseLabel">YOUR NEXT GROOVE</span><span id="tempoLabel">96 BPM</span></div>
+          <div class="beat-orb" id="beatOrb" aria-hidden="true">
+            <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+            <div class="orb-core"><span class="orb-spark">✦</span><span class="orb-word" id="orbWord">READY</span></div>
+          </div>
+          <div class="stage-message" id="stageMessage">Every great groove starts with a listen.</div>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+        </div>
+
+        <div class="sequence-area">
+          <div class="sequence-heading"><span>RHYTHM MAP</span><span class="sequence-caption" id="sequenceCaption">8 BEATS · WATCH THE GLOW</span></div>
+          <div class="beat-track" id="beatTrack" role="img" aria-label="Eight beat rhythm map"></div>
+          <div class="track-legend"><span><i class="legend-dot target-dot"></i>HIT</span><span><i class="legend-dot playhead-dot"></i>NOW</span><span class="track-hint">SPACE / TAP TO ECHO</span></div>
+        </div>
+
+        <button class="tap-pad" id="tapPad" type="button" aria-label="Tap to echo the rhythm">
+          <span class="pad-ripple ripple-one"></span><span class="pad-ripple ripple-two"></span>
+          <span class="pad-content"><span class="pad-kicker" id="padKicker">READY TO PLAY?</span><span class="pad-main" id="padMain">START GROOVING <span class="pad-arrow">↗</span></span></span>
+          <span class="pad-key">SPACE</span>
+        </button>
+        <div class="panel-footer"><span>HEADPHONES ON. WORLD OFF.</span><span class="footer-hearts">MADE FOR YOUR INNER DRUMMER <b>♥</b></span></div>
+      </section>
+    </section>
+    <footer class="mobile-note">Made for your inner drummer <b>♥</b></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
